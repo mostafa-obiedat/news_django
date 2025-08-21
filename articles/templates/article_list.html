@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    {% extends 'base.html' %}
+    {% block title %}Articles{% endblock title %}
+    {% block content %}
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark mb-4">
+        <a class="navbar-brand" href="{% url 'home' %}">Newspaper</a>
+        {% if user.is_authenticated %}
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item"><a href="{% url 'article_new' %}">+ New</a></li>
+        </ul>
+        {% endif %}
+        {% for article in object_list %}
+        <div class="card">
+            <div class="card-header">
+                <span class="font-weight-bold">{{ article.title }}</span> &middot;
+                <span class="text-muted">by {{ article.author }} |
+                    {{ article.date }}</span>
+            </div>
+            <div class="card-body">
+                {{ article.body }}
+            </div>
+            <a href="{% url 'article_edit' article.pk %}">Edit</a> |
+            <a href="{% url 'article_delete' article.pk %}">Delete</a>
+        </div>
+        <div class="card-footer">
+            {% for comment in article.comments.all %}
+            <p>
+                <span class="font-weight-bold">{{ comment.author }} &middot;</span>
+                {{ comment }}
+            </p>
+            {% endfor %}
+        </div>
+        <br/>
+        {% endfor %}
+        {% endblock content %}
+</body>
+
+</html>
